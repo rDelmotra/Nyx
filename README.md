@@ -39,13 +39,13 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 
 | Passphrase Unlock | Fingerprint Unlock | Revoke Saved Biometric Key |
 | :---: | :---: | :---: |
-| <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="240" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="240" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="240" /> |
+| <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="200" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="200" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="200" /> |
 
 ### Reading & Writing (Btrfs & ext4)
 
 | Import (Write to Drive) | Export (Save to Phone) | Create New Folder |
 | :---: | :---: | :---: |
-| <img src="./readmeAssets/import-write.gif" alt="Import file to encrypted drive" width="240" /> | <img src="./readmeAssets/export-save.gif" alt="Export file from encrypted drive to phone" width="240" /> | <img src="./readmeAssets/create-folder.gif" alt="Create new folder on drive" width="240" /> |
+| <img src="./readmeAssets/import-write.gif" alt="Import file to encrypted drive" width="200" /> | <img src="./readmeAssets/export-save.gif" alt="Export file from encrypted drive to phone" width="200" /> | <img src="./readmeAssets/create-folder.gif" alt="Create new folder on drive" width="200" /> |
 
 ---
 

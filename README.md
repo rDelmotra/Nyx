@@ -1,6 +1,15 @@
 <div align="center">
 
-<h3>Open, read, and write Linux (Btrfs &amp; ext4) USB drives on Android — no root, with built-in LUKS unlock.</h3>
+<h1>Use your Linux USB drives on Android.</h1>
+
+<p>Open, browse, and copy files on Btrfs &amp; ext4 drives — built-in LUKS unlock, no root needed, 100% offline.</p>
+
+<a href="https://github.com/rDelmotra/Nyx/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rDelmotra/Nyx?include_prereleases&style=flat-square&logo=github&label=release&color=0969da&labelColor=0d1117"></a>
+<img alt="Android 10+ (API 29+)" src="https://img.shields.io/badge/android-10%2B%20(API%2029%2B)-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0d1117">
+<img alt="Architecture: arm64-v8a" src="https://img.shields.io/badge/arch-arm64--v8a-blue?style=flat-square&labelColor=0d1117">
+<img alt="Core: Rust 1.80+" src="https://img.shields.io/badge/core-Rust%201.80%2B-dea584?style=flat-square&logo=rust&logoColor=white&labelColor=0d1117">
+<img alt="Security: 100% Offline" src="https://img.shields.io/badge/network-0%25%20air--gapped-success?style=flat-square&labelColor=0d1117">
+<a href="LICENSE-APACHE"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square&labelColor=0d1117"></a>
 
 </div>
 
@@ -9,15 +18,6 @@
 | <img src="./readmeAssets/import-write.gif" alt="Import (Write to Drive)" width="210" /> | <img src="./readmeAssets/export-save.gif" alt="Export (Save to Phone)" width="210" /> | <img src="./readmeAssets/unlock-passphrase.gif" alt="Passphrase Unlock" width="210" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Fingerprint Unlock" width="210" /> | <img src="./readmeAssets/create-folder.gif" alt="Create New Folder" width="210" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Revoke Fingerprint" width="210" /> |
 
 <div align="center">
-
-<a href="https://github.com/rDelmotra/Nyx/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rDelmotra/Nyx?style=flat-square&logo=github&label=release&color=0969da&labelColor=0d1117"></a>
-<img alt="Android 10+ (API 29+)" src="https://img.shields.io/badge/android-10%2B%20(API%2029%2B)-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0d1117">
-<img alt="Architecture: arm64-v8a" src="https://img.shields.io/badge/arch-arm64--v8a-blue?style=flat-square&labelColor=0d1117">
-<img alt="Core: Rust 1.80+" src="https://img.shields.io/badge/core-Rust%201.80%2B-dea584?style=flat-square&logo=rust&logoColor=white&labelColor=0d1117">
-<img alt="Security: 100% Offline" src="https://img.shields.io/badge/network-0%25%20air--gapped-success?style=flat-square&labelColor=0d1117">
-<a href="LICENSE-APACHE"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square&labelColor=0d1117"></a>
-
-<br/><br/>
 
 <strong><a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
 

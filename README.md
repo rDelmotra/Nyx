@@ -2,9 +2,31 @@
 
 <h1>LUKS-Android</h1>
 
-<p><strong>A rootless, userspace storage and cryptographic stack for Android.</strong><br/>
-Unlock, read, and write LUKS/LUKS2 encrypted external drives formatted with Btrfs or ext4 over USB-OTG.<br/>
-Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.</p>
+<p><strong>Btrfs &amp; ext4 Linux drive file explorer for Android — no root.</strong><br/>
+Built-in LUKS/LUKS2 decryption, read &amp; write over USB-OTG, 100% offline.</p>
+
+<p align="center">
+  <img src="./readmeAssets/import-write.gif" alt="Import (Write to Drive)" width="168" />
+  &nbsp;
+  <img src="./readmeAssets/export-save.gif" alt="Export (Save to Phone)" width="168" />
+  &nbsp;
+  <img src="./readmeAssets/unlock-passphrase.gif" alt="Passphrase Unlock" width="168" />
+  &nbsp;
+  <img src="./readmeAssets/unlock-fingerprint.gif" alt="Fingerprint Unlock" width="168" />
+</p>
+
+<p><em>Import &middot; Export &middot; Passphrase Unlock &middot; Fingerprint Unlock</em></p>
+
+<details>
+  <summary>More demos (New Folder &amp; Revoke Fingerprint)</summary>
+  <br/>
+  <p align="center">
+    <img src="./readmeAssets/create-folder.gif" alt="Create New Folder" width="168" />
+    &nbsp;
+    <img src="./readmeAssets/remove-fingerprint.gif" alt="Revoke Fingerprint" width="168" />
+  </p>
+</details>
+<br/>
 
 <a href="https://github.com/rDelmotra/Nyx/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rDelmotra/Nyx?style=flat-square&logo=github&label=release&color=0969da&labelColor=0d1117"></a>
 <img alt="Android 10+ (API 29+)" src="https://img.shields.io/badge/android-10%2B%20(API%2029%2B)-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0d1117">
@@ -15,7 +37,7 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 
 <br/><br/>
 
-<strong><a href="#demo">Demo</a> &nbsp;&middot;&nbsp; <a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
+<strong><a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
 
 </div>
 
@@ -30,22 +52,6 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 > - **No More Read-Only Lockout:** USB bridges that reject `SYNCHRONIZE CACHE` (e.g., SanDisk) now write safely via `cache_off` / `write_through` fallback instead of locking out.
 > - **Reliable Exports & USB Recovery:** Fixed standalone SAF single-file export permissions, enforced `fsync` + atomic commit + size verification (no swallowed export errors), and fixed VPD `0xB0` / `EPIPE` bridge stalls.
 > - **Hardened Corruption Prevention:** Btrfs & ext4 write paths fail closed on unsafe metadata, with rename barriers, consistency checks, and leak repair.
-
----
-
-## Demo
-
-### Unlocking & Hardware Biometrics
-
-| Passphrase Unlock | Fingerprint Unlock | Revoke Fingerprint |
-| :---: | :---: | :---: |
-| <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="200" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="200" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="200" /> |
-
-### Reading & Writing (Btrfs & ext4)
-
-| Import (Write to Drive) | Export (Save to Phone) | Create New Folder |
-| :---: | :---: | :---: |
-| <img src="./readmeAssets/import-write.gif" alt="Import file to encrypted drive" width="200" /> | <img src="./readmeAssets/export-save.gif" alt="Export file from encrypted drive to phone" width="200" /> | <img src="./readmeAssets/create-folder.gif" alt="Create new folder on drive" width="200" /> |
 
 ---
 

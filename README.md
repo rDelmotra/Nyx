@@ -1,8 +1,8 @@
 <div align="center">
 
-<h1>Use your Linux USB drives on Android.</h1>
+<h1>Use your Linux drives on Android.</h1>
 
-<p>Open, browse, and copy files on Btrfs &amp; ext4 drives — built-in LUKS unlock, no root needed, 100% offline.</p>
+<h4>Btrfs &amp; ext4 &middot; Built-in LUKS unlock &middot; Just install, no root &middot; Fingerprint unlock available.</h4>
 
 <a href="https://github.com/rDelmotra/Nyx/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rDelmotra/Nyx?include_prereleases&style=flat-square&logo=github&label=release&color=0969da&labelColor=0d1117"></a>
 <img alt="Android 10+ (API 29+)" src="https://img.shields.io/badge/android-10%2B%20(API%2029%2B)-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0d1117">

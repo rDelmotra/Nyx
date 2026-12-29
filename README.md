@@ -1,32 +1,14 @@
 <div align="center">
 
-<h1>LUKS-Android</h1>
+<h3>Open, read, and write Linux (Btrfs &amp; ext4) USB drives on Android — no root, with built-in LUKS unlock.</h3>
 
-<p><strong>Btrfs &amp; ext4 Linux drive file explorer for Android — no root.</strong><br/>
-Built-in LUKS/LUKS2 decryption, read &amp; write over USB-OTG, 100% offline.</p>
+</div>
 
-<p align="center">
-  <img src="./readmeAssets/import-write.gif" alt="Import (Write to Drive)" width="168" />
-  &nbsp;
-  <img src="./readmeAssets/export-save.gif" alt="Export (Save to Phone)" width="168" />
-  &nbsp;
-  <img src="./readmeAssets/unlock-passphrase.gif" alt="Passphrase Unlock" width="168" />
-  &nbsp;
-  <img src="./readmeAssets/unlock-fingerprint.gif" alt="Fingerprint Unlock" width="168" />
-</p>
+| Import | Export | Passphrase Unlock | Fingerprint Unlock | New Folder | Revoke Fingerprint |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="./readmeAssets/import-write.gif" alt="Import (Write to Drive)" width="210" /> | <img src="./readmeAssets/export-save.gif" alt="Export (Save to Phone)" width="210" /> | <img src="./readmeAssets/unlock-passphrase.gif" alt="Passphrase Unlock" width="210" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Fingerprint Unlock" width="210" /> | <img src="./readmeAssets/create-folder.gif" alt="Create New Folder" width="210" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Revoke Fingerprint" width="210" /> |
 
-<p><em>Import &middot; Export &middot; Passphrase Unlock &middot; Fingerprint Unlock</em></p>
-
-<details>
-  <summary>More demos (New Folder &amp; Revoke Fingerprint)</summary>
-  <br/>
-  <p align="center">
-    <img src="./readmeAssets/create-folder.gif" alt="Create New Folder" width="168" />
-    &nbsp;
-    <img src="./readmeAssets/remove-fingerprint.gif" alt="Revoke Fingerprint" width="168" />
-  </p>
-</details>
-<br/>
+<div align="center">
 
 <a href="https://github.com/rDelmotra/Nyx/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rDelmotra/Nyx?style=flat-square&logo=github&label=release&color=0969da&labelColor=0d1117"></a>
 <img alt="Android 10+ (API 29+)" src="https://img.shields.io/badge/android-10%2B%20(API%2029%2B)-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0d1117">

@@ -1,8 +1,5 @@
 <div align="center">
 
-<!-- Demonstration banner / social preview placeholder -->
-<img src="./readmeAssets/social-preview.png" alt="LUKS-Android: Rootless userspace storage and cryptographic stack for Android" width="860" />
-
 <h1>LUKS-Android</h1>
 
 <p><strong>A rootless, userspace storage and cryptographic stack for Android.</strong><br/>
@@ -18,7 +15,7 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 
 <br/><br/>
 
-<strong><a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
+<strong><a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#demo">Demo</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
 
 </div>
 
@@ -74,24 +71,24 @@ How LUKS-Android compares to standard Android external storage handling and trad
 
 ## Quickstart
 
-**[⬇ Download the latest release](https://github.com/rDelmotra/Nyx/releases/latest)** — grab `app-release.apk` (v0.4.0) directly, no build required. Requires Android 10+ (API 29) on an `arm64-v8a` device.
+**[⬇ Download the latest release](https://github.com/rDelmotra/Nyx/releases/latest)** — grab `app-release.apk` (v0.5.2) directly, no build required. Requires Android 10+ (API 29) on an `arm64-v8a` device.
 
 > [!NOTE]
-> The `v0.4.0` release introduces **hardware-backed biometric unlock** (fingerprint / face authentication via Android Keystore backed AES-GCM passphrase vault), alongside **in-app media playback** with zero-wear in-memory block caching, air-gapped zero-network security, and full ext4/Btrfs write support.
+> The `v0.5.2` release includes full native **read-write support** for ext4, Btrfs, and Btrfs subvolumes (`@`/`@home`), **hardware-backed biometric unlock** (fingerprint / face via Android Keystore AES-256-GCM vault), **in-app media playback** with zero-wear in-memory block caching, SAF single-file export fixes, and `cache_off` / `write_through` fallback for USB bridges that reject `SYNCHRONIZE CACHE`.
 
 > [!WARNING]
 > **Write at your own risk.** Writing directly to raw block storage from unprivileged userspace over mobile USB-OTG carries inherent physical risk. While this engine is verified against Linux kernel oracles and enforces fail-closed write fencing, real-world hardware disruptions (unstable OTG adapters, loose USB-C cables, surprise disconnections, or drive controllers rejecting cache flush) can interrupt in-flight transactions. **Always maintain verified backups of critical data before performing write operations.**
 
 | Target | Artifact | Size | Description |
 | :--- | :--- | :--- | :--- |
-| **Android Release (Recommended)** | [`app-release.apk`](https://github.com/rDelmotra/Nyx/releases/latest) | `~6.2 MB` | Prebuilt, signed v2/v3, ready to install |
+| **Android Release (Recommended)** | [`app-release.apk`](https://github.com/rDelmotra/Nyx/releases/latest) | `~6.6 MB` | Prebuilt, signed v2/v3, ready to install |
 | **Android Debug** *(build from source)* | `app-debug.apk` | `~32 MB` | For development and live diagnostics |
 | **Native Core (Rust crate)** | `luks_core` / `luks_jni` | `< 2 MB` | Standalone Rust engine or JNI bridge |
 
-#### Release Asset Verification (v0.4.0)
+#### Release Asset Verification (v0.5.2)
 
 ```
-46b7e49304a7a5c290af830b99f66b745e19f20fb7b74ca3b5bfe9fc6079cae7  app-release.apk
+40f956747575cda5f6b235ba8e6c600cebd48ee4b7215f52d729d88dbc696412  app-release.apk
 ```
 
 ### Install via ADB
@@ -114,7 +111,23 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 1. **Connect the drive.** Plug a USB-C external SSD, thumb drive, or USB-OTG enclosure into your Android device.
 2. **Grant USB permission.** Accept the standard Android USB Host prompt to allow direct userspace communication via `/dev/bus/usb`.
 3. **Unlock the volume.** Enter your LUKS passphrase or tap the biometric fingerprint prompt to decrypt the keyslot.
-4. **Browse, stream, or transfer.** Explore directory trees, view file metadata, stream videos and music in-app, or export files directly to Android internal storage.
+4. **Browse, stream, or transfer.** Explore directory trees, view file metadata, stream videos and music in-app, create folders, or import/export files between the drive and Android internal storage.
+
+---
+
+## Demo
+
+### Unlocking & Hardware Biometrics
+
+| Passphrase Unlock | Fingerprint Unlock | Revoke Saved Biometric Key |
+| :---: | :---: | :---: |
+| <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="240" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="240" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="240" /> |
+
+### Reading & Writing (Btrfs & ext4)
+
+| Import (Write to Drive) | Export (Save to Phone) | Create New Folder |
+| :---: | :---: | :---: |
+| <img src="./readmeAssets/import-write.gif" alt="Import file to encrypted drive" width="240" /> | <img src="./readmeAssets/export-save.gif" alt="Export file from encrypted drive to phone" width="240" /> | <img src="./readmeAssets/create-folder.gif" alt="Create new folder on drive" width="240" /> |
 
 ---
 
@@ -133,7 +146,7 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 - **ext4 Filesystem Engine.** Extent tree traversals, directory hash-tree indexing, block group bitmap allocations, and file creation/deletion validated against reference Linux `e2fsck`.
 - **SCSI Bulk-Only Transport (BOT).** Custom userspace USBFS engine driving 128 KiB chunked SCSI transfers with a non-blocking URB arena and generational drain recovery.
 - **Fail-Closed Safety Model.** Release builds enforce compile-time write gating (`dangerous-write-support`). Any transport stall, cable disconnect, or corruption fences the session instantly.
-- **Lightweight Footprint.** Complete Android application is ~6.2 MB, with ProGuard/R8 code and resource shrinking.
+- **Lightweight Footprint.** Complete Android application is ~6.6 MB, with ProGuard/R8 code and resource shrinking.
 - **In-Memory Forensic Ring Buffer.** A 256-slot non-allocating circular ring buffer records hardware events, SCSI CDBs, sense codes, and filesystem operations with zero plaintext leakage.
 
 Full system architecture, hardware benchmarks, and the per-feature read/write support matrix are in [doc/architecture.md](doc/architecture.md).
@@ -149,7 +162,7 @@ Full system architecture, hardware benchmarks, and the per-feature read/write su
 **No.** Stock Android does not include kernel drivers or mount utilities for Btrfs, ext4, or LUKS external storage. Connecting an ext4 or Btrfs drive to standard Android triggers an *"Issue with USB drive / Tap to format"* warning. LUKS-Android bypasses this limitation by reading and writing filesystems in userspace without mounting them into the Android OS VFS.
 
 ### Can I write to Btrfs subvolumes (@ and @home)?
-**Yes.** LUKS-Android v0.4.0 supports full read and write transactions directly targeting subvolumes (such as `@` root and `@home` subvolumes generated by Fedora, Ubuntu, and Arch Linux) via single-tree encapsulation and extent backrefs.
+**Yes.** LUKS-Android supports full read and write transactions directly targeting subvolumes (such as `@` root and `@home` subvolumes generated by Fedora, Ubuntu, and Arch Linux) via single-tree encapsulation and extent backrefs.
 
 ### Can I play video or audio stored inside a LUKS container directly?
 **Yes.** LUKS-Android integrates native media playback using AndroidX Media3 (ExoPlayer) with a 1 MiB in-memory read-ahead LRU block cache. Media streams directly from RAM without extracting full files to internal device flash storage.

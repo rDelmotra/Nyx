@@ -15,7 +15,7 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 
 <br/><br/>
 
-<strong><a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#demo">Demo</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
+<strong><a href="#demo">Demo</a> &nbsp;&middot;&nbsp; <a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
 
 </div>
 
@@ -26,10 +26,26 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 > **Yes.** Stock Android does not provide native kernel drivers for Btrfs, ext4, or LUKS2 external drives—plugging a Linux drive into an unmodified Android phone usually triggers an *"Issue with USB drive / Tap to format"* warning. **LUKS-Android** solves this by implementing the entire cryptographic transform, SCSI translation, and filesystem engines in userspace via Android's USB Host API (`/dev/bus/usb`). Zero root privileges, zero kernel modifications, and zero cloud dependencies.
 
 > [!TIP]
-> **v0.5.0 Update — Safer, No Write Lockouts, Reliable Transfers**  
+> **v0.5.2 — Full Read-Write, Safer USB Transfers & SAF Export Fix**  
 > - **No More Read-Only Lockout:** USB bridges that reject `SYNCHRONIZE CACHE` (e.g., SanDisk) now write safely via `cache_off` / `write_through` fallback instead of locking out.
-> - **Reliable Exports & USB Recovery:** Enforced `fsync` + atomic commit + size verification (no swallowed export errors) and fixed VPD `0xB0` / `EPIPE` bridge stalls.
+> - **Reliable Exports & USB Recovery:** Fixed standalone SAF single-file export permissions, enforced `fsync` + atomic commit + size verification (no swallowed export errors), and fixed VPD `0xB0` / `EPIPE` bridge stalls.
 > - **Hardened Corruption Prevention:** Btrfs & ext4 write paths fail closed on unsafe metadata, with rename barriers, consistency checks, and leak repair.
+
+---
+
+## Demo
+
+### Unlocking & Hardware Biometrics
+
+| Passphrase Unlock | Fingerprint Unlock | Revoke Saved Biometric Key |
+| :---: | :---: | :---: |
+| <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="240" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="240" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="240" /> |
+
+### Reading & Writing (Btrfs & ext4)
+
+| Import (Write to Drive) | Export (Save to Phone) | Create New Folder |
+| :---: | :---: | :---: |
+| <img src="./readmeAssets/import-write.gif" alt="Import file to encrypted drive" width="240" /> | <img src="./readmeAssets/export-save.gif" alt="Export file from encrypted drive to phone" width="240" /> | <img src="./readmeAssets/create-folder.gif" alt="Create new folder on drive" width="240" /> |
 
 ---
 
@@ -40,15 +56,6 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 Traditional solutions require rooting the Android device, installing custom kernels, or cross-compiling kernel modules (`dm-crypt`, `btrfs.ko`)—which voids warranties and trips device integrity checks. LUKS-Android moves the entire stack into an unprivileged userspace process:
 - A high-performance **Rust core** handles cryptographic decryption (AES-256-XTS, Argon2id, PBKDF2), SCSI translation, and B-tree/extent traversals.
 - A modern **Jetpack Compose UI** provides directory browsing, in-app media playback, background file transfers, and real-time hardware diagnostics.
-
-<p align="center">
-  <img src="./readmeAssets/browser-export.gif" alt="In-Browser Quick Export" width="340" />
-  &nbsp;
-  <img src="./readmeAssets/transfer-queue.gif" alt="Background Transfer Queue" width="340" />
-</p>
-<p align="center">
-  <em>Live 95–100+ MiB/s export in action: real-time in-browser progress (left) and dedicated background transfer queue (right).</em>
-</p>
 
 ---
 
@@ -112,22 +119,6 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 2. **Grant USB permission.** Accept the standard Android USB Host prompt to allow direct userspace communication via `/dev/bus/usb`.
 3. **Unlock the volume.** Enter your LUKS passphrase or tap the biometric fingerprint prompt to decrypt the keyslot.
 4. **Browse, stream, or transfer.** Explore directory trees, view file metadata, stream videos and music in-app, create folders, or import/export files between the drive and Android internal storage.
-
----
-
-## Demo
-
-### Unlocking & Hardware Biometrics
-
-| Passphrase Unlock | Fingerprint Unlock | Revoke Saved Biometric Key |
-| :---: | :---: | :---: |
-| <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="240" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="240" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="240" /> |
-
-### Reading & Writing (Btrfs & ext4)
-
-| Import (Write to Drive) | Export (Save to Phone) | Create New Folder |
-| :---: | :---: | :---: |
-| <img src="./readmeAssets/import-write.gif" alt="Import file to encrypted drive" width="240" /> | <img src="./readmeAssets/export-save.gif" alt="Export file from encrypted drive to phone" width="240" /> | <img src="./readmeAssets/create-folder.gif" alt="Create new folder on drive" width="240" /> |
 
 ---
 

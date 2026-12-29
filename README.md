@@ -37,7 +37,7 @@ Zero root, zero kernel modules, 100% offline and air-gapped, fail-closed safety.
 
 ### Unlocking & Hardware Biometrics
 
-| Passphrase Unlock | Fingerprint Unlock | Revoke Saved Biometric Key |
+| Passphrase Unlock | Fingerprint Unlock | Revoke Fingerprint |
 | :---: | :---: | :---: |
 | <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock LUKS volume with passphrase" width="200" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock LUKS volume with hardware fingerprint" width="200" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove stored biometric key" width="200" /> |
 

@@ -37,9 +37,9 @@
 
 ---
 
-## What is LUKS-Android?
+## What is it?
 
-**LUKS-Android is an open-source userspace driver and filesystem explorer that lets Android devices unlock, read, and write LUKS-encrypted drives formatted with Btrfs or ext4.** Plug any standard encrypted USB-OTG drive, NVMe SSD, or external storage device into an Android phone or tablet, grant USB access, enter your passphrase (or tap fingerprint), and browse the filesystem directly.
+**Open-source filesystem explorer letting Android phones access storage drives formatted with Btrfs or ext4 (LUKS unlock is also available).** Plug any standard encrypted NVMe SSD, or external storage device into an Android phone or tablet, grant USB access, enter your passphrase (or tap fingerprint), and browse the filesystem directly.
 
 Traditional solutions require rooting the Android device, installing custom kernels, or cross-compiling kernel modules (`dm-crypt`, `btrfs.ko`)—which voids warranties and trips device integrity checks. LUKS-Android moves the entire stack into an unprivileged userspace process:
 - A high-performance **Rust core** handles cryptographic decryption (AES-256-XTS, Argon2id, PBKDF2), SCSI translation, and B-tree/extent traversals.
@@ -66,13 +66,13 @@ How LUKS-Android compares to standard Android external storage handling and trad
 
 ## Quickstart
 
-**[⬇ Download the latest release](https://github.com/rDelmotra/Nyx/releases/latest)** — grab `app-release.apk` (v0.5.2) directly, no build required. Requires Android 10+ (API 29) on an `arm64-v8a` device.
+**[⬇ Download the latest release](https://github.com/rDelmotra/Nyx/releases/latest)** — install `app-release.apk` (v0.5.2). Requires Android 10+ (API 29) on an `arm64-v8a` device.
 
 > [!NOTE]
-> The `v0.5.2` release includes full native **read-write support** for ext4, Btrfs, and Btrfs subvolumes (`@`/`@home`), **hardware-backed biometric unlock** (fingerprint / face via Android Keystore AES-256-GCM vault), **in-app media playback** with zero-wear in-memory block caching, SAF single-file export fixes, and `cache_off` / `write_through` fallback for USB bridges that reject `SYNCHRONIZE CACHE`.
+> The `v0.5.2` release includes full **read-write support** for ext4, Btrfs, and Btrfs subvolumes (`@`/`@home`), **hardware-backed biometric unlock** (fingerprint / face via Android Keystore AES-256-GCM vault), **in-app media playback** with in-memory block caching, SAF single-file export fixes, and `cache_off` / `write_through` fallback for USB bridges that reject `SYNCHRONIZE CACHE`.
 
 > [!WARNING]
-> **Write at your own risk.** Writing directly to raw block storage from unprivileged userspace over mobile USB-OTG carries inherent physical risk. While this engine is verified against Linux kernel oracles and enforces fail-closed write fencing, real-world hardware disruptions (unstable OTG adapters, loose USB-C cables, surprise disconnections, or drive controllers rejecting cache flush) can interrupt in-flight transactions. **Always maintain verified backups of critical data before performing write operations.**
+> **Write at your own risk.** Writing directly to raw block storage from unprivileged userspace over mobile USB-OTG carries inherent physical risk. While this engine is verified against Linux kernel oracles and enforces fail-closed write fencing, real-world hardware disruptions (unstable OTG adapters, loose USB-C cables, surprise disconnections, or drive controllers rejecting cache flush) in certian cases could interrupt ongoing transactions. **Maintain verified backups of critical data before performing write operations.**
 
 | Target | Artifact | Size | Description |
 | :--- | :--- | :--- | :--- |
@@ -103,30 +103,30 @@ adb install -r android/app/build/outputs/apk/release/app-release.apk
 
 ## How to use
 
-1. **Connect the drive.** Plug a USB-C external SSD, thumb drive, or USB-OTG enclosure into your Android device.
-2. **Grant USB permission.** Accept the standard Android USB Host prompt to allow direct userspace communication via `/dev/bus/usb`.
-3. **Unlock the volume.** Enter your LUKS passphrase or tap the biometric fingerprint prompt to decrypt the keyslot.
+1. **Connect the drive.** 
+2. **Grant USB permission.** 
+3. **(optional; if the volume is encrypted) Unlock the volume.** 
 4. **Browse, stream, or transfer.** Explore directory trees, view file metadata, stream videos and music in-app, create folders, or import/export files between the drive and Android internal storage.
 
 ---
 
 ## Features
 
-- **Rootless & Zero-Root Operation.** Runs entirely in unprivileged userspace using Android's USB Host APIs (`/dev/bus/usb`). No root access, unlocked bootloaders, Magisk, or custom ROMs required.
+- **Rootless & Zero-Root Operation.** No root access, unlocked bootloaders, Magisk, or custom ROMs required.
 - **Hardware-Backed Biometric Unlock.** Unlock encrypted LUKS2 containers using fingerprint or face authentication (`BiometricPrompt`). Passphrases are vaulted inside the hardware-isolated `AndroidKeyStore` using AES-256-GCM with biometric authentication-per-use gating and auto-invalidation if enrollment changes.
 - **In-App Media Player.** High-performance video and audio playback directly from decrypted LUKS2 containers and plain drives powered by AndroidX Media3 (ExoPlayer). Features a 1 MiB (4 × 256 KiB) in-memory LRU block cache that eliminates SSD flash wear with zero disk extraction and zero network permissions.
-- **Air-Gapped & 100% Offline Security.** The application requests zero network permissions (`android.permission.INTERNET` is completely omitted from `AndroidManifest.xml`). No telemetry, no cloud calls, no open local ports.
-- **LUKS2 Container Cryptography.** Full support for Argon2id and PBKDF2 key derivation functions with AES-256-XTS ciphers, hardware-accelerated via ARMv8 crypto extensions (`pmull`, `aes`).
+- **Air-Gapped & 100% Offline & Security.** The application requests zero network permissions (`android.permission.INTERNET` is completely omitted from `AndroidManifest.xml`). No telemetry, no cloud calls, no open ports.
 - **Memory Security and Key Zeroization.** Master keys, subkeys, and expanded cipher schedules implement `Zeroize` and `ZeroizeOnDrop`, purging sensitive material from memory immediately upon exit.
-- **Btrfs Filesystem Engine.** Complete B-tree Copy-on-Write (CoW) mutation engine, live Castagnoli CRC32c checksum calculations, dynamic multi-gigabyte chunk allocation, and Free-Space Tree (FST) CoW management.
-- **Btrfs Subvolume Write Support.** First-class write transactions directly targeting subvolumes (`@`, `@home`, snapshots) via single-tree encapsulation, extent backrefs, and packed checksum trimming.
 - **Plain (Non-LUKS) Volume Support.** Open, browse, and write to unencrypted ext4 and Btrfs drives with hardened 7-point superblock detection and explicit per-session write confirmation.
 - **Transparent Decompression.** Reads compressed Btrfs extents on-the-fly supporting Zstandard (zstd), LZO, and Zlib algorithms.
 - **ext4 Filesystem Engine.** Extent tree traversals, directory hash-tree indexing, block group bitmap allocations, and file creation/deletion validated against reference Linux `e2fsck`.
+- **LUKS2 Container Cryptography.** Full support for Argon2id and PBKDF2 key derivation functions with AES-256-XTS ciphers, hardware-accelerated via ARMv8 crypto extensions (`pmull`, `aes`).
+- **Btrfs Filesystem Engine.** Complete B-tree Copy-on-Write (CoW) mutation engine, live Castagnoli CRC32c checksum calculations, dynamic multi-gigabyte chunk allocation, and Free-Space Tree (FST) CoW management.
+- **Btrfs Subvolume Write Support.** First-class write transactions directly targeting subvolumes (`@`, `@home`, snapshots) via single-tree encapsulation, extent backrefs, and packed checksum trimming.
 - **SCSI Bulk-Only Transport (BOT).** Custom userspace USBFS engine driving 128 KiB chunked SCSI transfers with a non-blocking URB arena and generational drain recovery.
 - **Fail-Closed Safety Model.** Release builds enforce compile-time write gating (`dangerous-write-support`). Any transport stall, cable disconnect, or corruption fences the session instantly.
 - **Lightweight Footprint.** Complete Android application is ~6.6 MB, with ProGuard/R8 code and resource shrinking.
-- **In-Memory Forensic Ring Buffer.** A 256-slot non-allocating circular ring buffer records hardware events, SCSI CDBs, sense codes, and filesystem operations with zero plaintext leakage.
+- **In-Memory Forensic Ring Buffer (optional).** A 256-slot non-allocating circular ring buffer records hardware events, SCSI CDBs, sense codes, and filesystem operations with zero plaintext leakage.
 
 Full system architecture, hardware benchmarks, and the per-feature read/write support matrix are in [doc/architecture.md](doc/architecture.md).
 
@@ -150,7 +150,7 @@ Full system architecture, hardware benchmarks, and the per-feature read/write su
 **No.** LUKS-Android is 100% air-gapped. The `android.permission.INTERNET` permission is omitted from the manifest, and no network sockets or local loopback servers are created.
 
 ### How fast are transfers over USB-OTG?
-On physical hardware with modern USB-C NVMe storage (Rig B), LUKS-Android achieves raw reads of **~108.7 MiB/s**, application file exports of **~96.5 MiB/s**, and file imports of **75.0–90.0 MiB/s**. On commodity USB 3.2 thumb drives (Rig A), sustained file exports run at **~21.2 MiB/s**. See [doc/architecture.md](doc/architecture.md) for full benchmarks.
+On physical hardware with modern USB-C NVMe storage (Rig B), LUKS-Android achieves raw reads of **~200 MiB/s** (~210 Mbps), application file exports of **~180 MiB/s** (~189 Mbps), and file imports of **75.0–90.0 MiB/s**. On commodity USB 3.2 flash drives, sustained file exports run at **~21.2 MiB/s**. See [doc/architecture.md](doc/architecture.md) for full benchmarks.
 
 ---
 

@@ -1,218 +1,186 @@
 <div align="center">
 
-<h1>Use your Linux drives on Android.</h1>
+<h1>Nyx</h1>
 
-<h4>Btrfs &amp; ext4 &middot; Built-in LUKS unlock &middot; Just install, no root &middot; Fingerprint unlock available.</h4>
+<p><strong>Your Linux drives, on Android</strong><br>
+Open Btrfs and ext4 drives directly from your phone.<br>
+Unlock LUKS2 volumes and browse files without root.</p>
 
-<a href="https://github.com/rDelmotra/Nyx/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/rDelmotra/Nyx?include_prereleases&style=flat-square&logo=github&label=release&color=0969da&labelColor=0d1117"></a>
-<img alt="Android 10+ (API 29+)" src="https://img.shields.io/badge/android-10%2B%20(API%2029%2B)-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0d1117">
-<img alt="Architecture: arm64-v8a" src="https://img.shields.io/badge/arch-arm64--v8a-blue?style=flat-square&labelColor=0d1117">
-<img alt="Core: Rust 1.80+" src="https://img.shields.io/badge/core-Rust%201.80%2B-dea584?style=flat-square&logo=rust&logoColor=white&labelColor=0d1117">
-<img alt="Security: 100% Offline" src="https://img.shields.io/badge/network-0%25%20air--gapped-success?style=flat-square&labelColor=0d1117">
-<a href="LICENSE-APACHE"><img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square&labelColor=0d1117"></a>
+<p><a href="https://github.com/rDelmotra/Nyx/releases/latest">Download the latest release</a> ·
+<a href="#how-to-use">How to use</a> ·
+<a href="#faq">FAQ</a> ·
+<a href="#build-from-source">Build from source</a></p>
+
+<img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=111318">
+<img alt="ARM64" src="https://img.shields.io/badge/ARM64-v8a-0969da?style=flat-square&labelColor=111318">
+<img alt="Offline" src="https://img.shields.io/badge/Offline-by%20design-6e7781?style=flat-square&labelColor=111318">
+<img alt="License" src="https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-6e7781?style=flat-square&labelColor=111318">
 
 </div>
 
-| Import | Export | Passphrase Unlock | Fingerprint Unlock | New Folder | Revoke Fingerprint |
+| Import | Export | Unlock | Fingerprint | New folder | Revoke fingerprint |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| <img src="./readmeAssets/import-write.gif" alt="Import (Write to Drive)" width="210" /> | <img src="./readmeAssets/export-save.gif" alt="Export (Save to Phone)" width="210" /> | <img src="./readmeAssets/unlock-passphrase.gif" alt="Passphrase Unlock" width="210" /> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Fingerprint Unlock" width="210" /> | <img src="./readmeAssets/create-folder.gif" alt="Create New Folder" width="210" /> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Revoke Fingerprint" width="210" /> |
+| <img src="./readmeAssets/import-write.gif" alt="Import files to the drive" width="210"> | <img src="./readmeAssets/export-save.gif" alt="Export files to Android" width="210"> | <img src="./readmeAssets/unlock-passphrase.gif" alt="Unlock with a passphrase" width="210"> | <img src="./readmeAssets/unlock-fingerprint.gif" alt="Unlock with a fingerprint" width="210"> | <img src="./readmeAssets/create-folder.gif" alt="Create a folder" width="210"> | <img src="./readmeAssets/remove-fingerprint.gif" alt="Remove a fingerprint" width="210"> |
 
-<div align="center">
+## Why Nyx
 
-<strong><a href="#quickstart">Download</a> &nbsp;&middot;&nbsp; <a href="#what-is-luks-android">What is it?</a> &nbsp;&middot;&nbsp; <a href="#comparison">Comparison</a> &nbsp;&middot;&nbsp; <a href="#features">Features</a> &nbsp;&middot;&nbsp; <a href="#how-to-use">How to use</a> &nbsp;&middot;&nbsp; <a href="#frequently-asked-questions-faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="#build-from-source">Build</a> &nbsp;&middot;&nbsp; <a href="doc/architecture.md">Architecture</a> &nbsp;&middot;&nbsp; <a href="doc/testing.md">Testing</a></strong>
+Stock Android can struggle with external drives formatted for Linux. Nyx connects directly to USB drives and handles the volume and filesystem in the app, so you do not need root, custom kernels, or a modified bootloader.
 
-</div>
+Nyx supports:
 
-<br/>
+- Btrfs and ext4
+- LUKS2 passphrase unlock
+- Fingerprint unlock
+- Reading, writing, browsing, and media playback
+- Direct transfers between a drive and Android
 
-> [!IMPORTANT]
-> **Can you access LUKS-encrypted, Btrfs, or ext4 drives on Android without root?**  
-> **Yes.** Stock Android does not provide native kernel drivers for Btrfs, ext4, or LUKS2 external drives—plugging a Linux drive into an unmodified Android phone usually triggers an *"Issue with USB drive / Tap to format"* warning. **LUKS-Android** solves this by implementing the entire cryptographic transform, SCSI translation, and filesystem engines in userspace via Android's USB Host API (`/dev/bus/usb`). Zero root privileges, zero kernel modifications, and zero cloud dependencies.
-
-> [!TIP]
-> **v0.5.2 — Full Read-Write, Safer USB Transfers & SAF Export Fix**  
-> - **No More Read-Only Lockout:** USB bridges that reject `SYNCHRONIZE CACHE` (e.g., SanDisk) now write safely via `cache_off` / `write_through` fallback instead of locking out.
-> - **Reliable Exports & USB Recovery:** Fixed standalone SAF single-file export permissions, enforced `fsync` + atomic commit + size verification (no swallowed export errors), and fixed VPD `0xB0` / `EPIPE` bridge stalls.
-> - **Hardened Corruption Prevention:** Btrfs & ext4 write paths fail closed on unsafe metadata, with rename barriers, consistency checks, and leak repair.
-
----
-
-## What is it?
-
-**Open-source filesystem explorer letting Android phones access storage drives formatted with Btrfs or ext4 (LUKS unlock is also available).** Plug any standard encrypted NVMe SSD, or external storage device into an Android phone or tablet, grant USB access, enter your passphrase (or tap fingerprint), and browse the filesystem directly.
-
-Traditional solutions require rooting the Android device, installing custom kernels, or cross-compiling kernel modules (`dm-crypt`, `btrfs.ko`)—which voids warranties and trips device integrity checks. LUKS-Android moves the entire stack into an unprivileged userspace process:
-- A high-performance **Rust core** handles cryptographic decryption (AES-256-XTS, Argon2id, PBKDF2), SCSI translation, and B-tree/extent traversals.
-- A modern **Jetpack Compose UI** provides directory browsing, in-app media playback, background file transfers, and real-time hardware diagnostics.
-
----
-
-## Comparison
-
-How LUKS-Android compares to standard Android external storage handling and traditional rooting:
-
-| Capability | Stock Android | Root / Custom Kernel (`dm-crypt`, `btrfs.ko`) | **LUKS-Android** |
-| :--- | :---: | :---: | :---: |
-| **Root Required?** | None | **Yes (Magisk/KernelSU required)** | **None (100% Unprivileged)** |
-| **Device Integrity** | Intact | ❌ Tripped (Banking apps & DRM break) | **✅ 100% Intact** |
-| **LUKS / LUKS2 Decryption** | ❌ Unsupported | ⚠️ CLI only (`cryptsetup` via Termux) | **✅ In-App GUI + Biometric Unlock** |
-| **Btrfs Filesystem Support** | ❌ "Drive Corrupt / Tap to Format" | ⚠️ Requires custom kernel compilation | **✅ Full Read & Write (Subvolumes `@` & `@home`)** |
-| **ext4 External Storage** | ❌ Ignored on OTG | ✅ Supported via kernel mount | **✅ Full Read & Write** |
-| **Plain (Unencrypted) Drives** | ⚠️ FAT32 / exFAT only | ✅ Supported | **✅ Btrfs & ext4 supported** |
-| **Network & Privacy Profile** | Varies | Varies | **✅ 100% Offline (No `INTERNET` permission)** |
-| **Direct Media Playback** | ❌ Cannot open encrypted drives | ⚠️ Requires manual extraction | **✅ In-memory zero-wear caching** |
-
----
-
-## Quickstart
-
-**[⬇ Download the latest release](https://github.com/rDelmotra/Nyx/releases/latest)** — install `app-release.apk` (v0.5.2). Requires Android 10+ (API 29) on an `arm64-v8a` device.
-
-> [!NOTE]
-> The `v0.5.2` release includes full **read-write support** for ext4, Btrfs, and Btrfs subvolumes (`@`/`@home`), **hardware-backed biometric unlock** (fingerprint / face via Android Keystore AES-256-GCM vault), **in-app media playback** with in-memory block caching, SAF single-file export fixes, and `cache_off` / `write_through` fallback for USB bridges that reject `SYNCHRONIZE CACHE`.
+It is also fully offline. Nyx has no network permission and does not send your files or passphrase anywhere.
 
 > [!WARNING]
-> **Write at your own risk.** Writing directly to raw block storage from unprivileged userspace over mobile USB-OTG carries inherent physical risk. While this engine is verified against Linux kernel oracles and enforces fail-closed write fencing, real-world hardware disruptions (unstable OTG adapters, loose USB-C cables, surprise disconnections, or drive controllers rejecting cache flush) in certian cases could interrupt ongoing transactions. **Maintain verified backups of critical data before performing write operations.**
+> Writing directly to storage carries risk. Use a reliable cable and adapter, keep the device connected, and back up important data before making changes.
 
-| Target | Artifact | Size | Description |
-| :--- | :--- | :--- | :--- |
-| **Android Release (Recommended)** | [`app-release.apk`](https://github.com/rDelmotra/Nyx/releases/latest) | `~6.6 MB` | Prebuilt, signed v2/v3, ready to install |
-| **Android Debug** *(build from source)* | `app-debug.apk` | `~32 MB` | For development and live diagnostics |
-| **Native Core (Rust crate)** | `luks_core` / `luks_jni` | `< 2 MB` | Standalone Rust engine or JNI bridge |
+## Download
 
-#### Release Asset Verification (v0.5.2)
+### [Download Nyx](https://github.com/rDelmotra/Nyx/releases/latest)
 
+Download `app-release.apk`, open it on your Android device, and allow installation from that app or browser.
+
+Nyx requires Android 10 or newer and an `arm64-v8a` device.
+
+> [!NOTE]
+> **What's new in v0.5.2:** Nyx can read and write ext4 and Btrfs, including `@` and `@home` subvolumes. It adds hardware-backed fingerprint and face unlock, and plays media without extracting files to your phone. The release also improves single-file exports and support for USB bridges with limited cache-sync support.
+
+<details>
+<summary>Install with ADB</summary>
+
+```bash
+adb install -r app-release.apk
 ```
+
+</details>
+
+<details>
+<summary>Verify the v0.5.2 APK</summary>
+
+```text
 40f956747575cda5f6b235ba8e6c600cebd48ee4b7215f52d729d88dbc696412  app-release.apk
 ```
 
-### Install via ADB
-
-```bash
-# Download app-release.apk from the Releases page above, then:
-adb install -r app-release.apk
-
-# Or, after building the release APK from source yourself (see below):
-adb install -r android/app/build/outputs/apk/release/app-release.apk
-```
-
-> [!TIP]
-> **No ADB?** Open the [release APK link](https://github.com/rDelmotra/Nyx/releases/latest) directly on your Android phone and tap the downloaded file to install. Android will prompt to allow "Install unknown apps" for the browser or file manager used.
-
----
+</details>
 
 ## How to use
 
-1. **Connect the drive.** 
-2. **Grant USB permission.** 
-3. **(optional; if the volume is encrypted) Unlock the volume.** 
-4. **Browse, stream, or transfer.** Explore directory trees, view file metadata, stream videos and music in-app, create folders, or import/export files between the drive and Android internal storage.
+1. Connect a compatible USB drive to your Android device.
+2. Open Nyx and grant USB access.
+3. Select the drive. Unlock it with your passphrase or fingerprint if it is encrypted.
+4. Browse files, play media, create folders, or transfer files.
 
----
+For a plain, unencrypted Btrfs or ext4 volume, Nyx can open it without an unlock step.
 
 ## Features
 
-- **Rootless & Zero-Root Operation.** No root access, unlocked bootloaders, Magisk, or custom ROMs required.
-- **Hardware-Backed Biometric Unlock.** Unlock encrypted LUKS2 containers using fingerprint or face authentication (`BiometricPrompt`). Passphrases are vaulted inside the hardware-isolated `AndroidKeyStore` using AES-256-GCM with biometric authentication-per-use gating and auto-invalidation if enrollment changes.
-- **In-App Media Player.** High-performance video and audio playback directly from decrypted LUKS2 containers and plain drives powered by AndroidX Media3 (ExoPlayer). Features a 1 MiB (4 × 256 KiB) in-memory LRU block cache that eliminates SSD flash wear with zero disk extraction and zero network permissions.
-- **Air-Gapped & 100% Offline & Security.** The application requests zero network permissions (`android.permission.INTERNET` is completely omitted from `AndroidManifest.xml`). No telemetry, no cloud calls, no open ports.
-- **Memory Security and Key Zeroization.** Master keys, subkeys, and expanded cipher schedules implement `Zeroize` and `ZeroizeOnDrop`, purging sensitive material from memory immediately upon exit.
-- **Plain (Non-LUKS) Volume Support.** Open, browse, and write to unencrypted ext4 and Btrfs drives with hardened 7-point superblock detection and explicit per-session write confirmation.
-- **Transparent Decompression.** Reads compressed Btrfs extents on-the-fly supporting Zstandard (zstd), LZO, and Zlib algorithms.
-- **ext4 Filesystem Engine.** Extent tree traversals, directory hash-tree indexing, block group bitmap allocations, and file creation/deletion validated against reference Linux `e2fsck`.
-- **LUKS2 Container Cryptography.** Full support for Argon2id and PBKDF2 key derivation functions with AES-256-XTS ciphers, hardware-accelerated via ARMv8 crypto extensions (`pmull`, `aes`).
-- **Btrfs Filesystem Engine.** Complete B-tree Copy-on-Write (CoW) mutation engine, live Castagnoli CRC32c checksum calculations, dynamic multi-gigabyte chunk allocation, and Free-Space Tree (FST) CoW management.
-- **Btrfs Subvolume Write Support.** First-class write transactions directly targeting subvolumes (`@`, `@home`, snapshots) via single-tree encapsulation, extent backrefs, and packed checksum trimming.
-- **SCSI Bulk-Only Transport (BOT).** Custom userspace USBFS engine driving 128 KiB chunked SCSI transfers with a non-blocking URB arena and generational drain recovery.
-- **Fail-Closed Safety Model.** Release builds enforce compile-time write gating (`dangerous-write-support`). Any transport stall, cable disconnect, or corruption fences the session instantly.
-- **Lightweight Footprint.** Complete Android application is ~6.6 MB, with ProGuard/R8 code and resource shrinking.
-- **In-Memory Forensic Ring Buffer (optional).** A 256-slot non-allocating circular ring buffer records hardware events, SCSI CDBs, sense codes, and filesystem operations with zero plaintext leakage.
+- **Btrfs and ext4 read/write** for supported drives and subvolumes.
+- **LUKS2 unlock** with passphrases or hardware-backed fingerprint authentication.
+- **Media playback** for video and audio on supported volumes.
+- **Direct transfers** between a drive and Android storage.
+- **Offline and private** with no network permission or telemetry.
+- **Encrypted passphrase storage** using Android Keystore.
+- **Memory protection** that clears cryptographic material after use.
+- **Safety checks** that stop operations when transfers or filesystem state become unsafe.
 
-Full system architecture, hardware benchmarks, and the per-feature read/write support matrix are in [doc/architecture.md](doc/architecture.md).
+See [the architecture](doc/architecture.md) for implementation details and benchmarks.
 
----
+## Compatibility
 
-## Frequently Asked Questions (FAQ)
+| Volume | Read | Write |
+| :--- | :---: | :---: |
+| Plain ext4 | Supported | Supported |
+| Plain Btrfs | Supported | Supported |
+| Btrfs subvolumes such as `@` and `@home` | Supported | Supported |
+| LUKS2 with Argon2id or PBKDF2 | Supported | Supported |
+| Btrfs multi-device volumes | Refused | Refused |
 
-### Can I open a LUKS2 encrypted drive on Android without rooting?
-**Yes.** LUKS-Android executes entirely in userspace using Android's native USB Host APIs. It does not require root privileges, Magisk, KernelSU, or an unlocked bootloader.
+FAT32 and exFAT devices are generally handled by Android itself.
 
-### Does Android natively support Btrfs or ext4 USB drives?
-**No.** Stock Android does not include kernel drivers or mount utilities for Btrfs, ext4, or LUKS external storage. Connecting an ext4 or Btrfs drive to standard Android triggers an *"Issue with USB drive / Tap to format"* warning. LUKS-Android bypasses this limitation by reading and writing filesystems in userspace without mounting them into the Android OS VFS.
+## FAQ
 
-### Can I write to Btrfs subvolumes (@ and @home)?
-**Yes.** LUKS-Android supports full read and write transactions directly targeting subvolumes (such as `@` root and `@home` subvolumes generated by Fedora, Ubuntu, and Arch Linux) via single-tree encapsulation and extent backrefs.
+### Do I need to root my phone?
 
-### Can I play video or audio stored inside a LUKS container directly?
-**Yes.** LUKS-Android integrates native media playback using AndroidX Media3 (ExoPlayer) with a 1 MiB in-memory read-ahead LRU block cache. Media streams directly from RAM without extracting full files to internal device flash storage.
+No. Nyx uses Android USB Host APIs and runs entirely in userspace.
 
-### Is my passphrase or data transmitted over any network?
-**No.** LUKS-Android is 100% air-gapped. The `android.permission.INTERNET` permission is omitted from the manifest, and no network sockets or local loopback servers are created.
+### Can Android open the drive without Nyx?
 
-### How fast are transfers over USB-OTG?
-On physical hardware with modern USB-C NVMe storage (Rig B), LUKS-Android achieves raw reads of **~200 MiB/s** (~210 Mbps), application file exports of **~180 MiB/s** (~189 Mbps), and file imports of **75.0–90.0 MiB/s**. On commodity USB 3.2 flash drives, sustained file exports run at **~21.2 MiB/s**. See [doc/architecture.md](doc/architecture.md) for full benchmarks.
+Usually no for Btrfs, ext4, or LUKS2 volumes. Android may offer to format the drive instead.
 
----
+### Can I write to subvolumes?
+
+Yes. Nyx supports write operations on subvolumes such as `@` and `@home`.
+
+### Can I play media from an encrypted drive?
+
+Yes. Nyx can play supported video and audio directly from a decrypted volume.
+
+### Is my passphrase or data sent over the network?
+
+No. Nyx requests no internet permission and does not use network services.
+
+### How fast are transfers?
+
+Speed depends on the phone, cable, drive controller, and USB connection. Recent hardware testing has reached roughly 96 MiB/s for exports and 75–90 MiB/s for imports on a USB-C NVMe setup. Commodity USB flash drives are slower.
 
 ## Build from source
 
-### Prerequisites
+### Requirements
 
-1. **Rust Toolchain (1.80+)**: `rustup target add aarch64-linux-android`
-2. **Android NDK**: NDK r25c or newer (set `ANDROID_NDK_HOME`).
-3. **Android SDK**: Build tools 34.0.0+, JDK 17+.
-4. **Colima / Docker** *(Optional)*: Required to run Linux kernel-graded oracle validation tests.
+- Rust 1.80 or newer
+- Android NDK r25c or newer
+- Android SDK build tools 34 or newer
+- JDK 17 or newer
 
-### 1. Compile the Native Android Library (`libluks_jni.so`)
-
-The cryptographic and filesystem engine compiles to an `arm64-v8a` shared library:
+Install the Android Rust target:
 
 ```bash
-# Safe, Read-Only Default Build
-./tools/build-android-libs.sh
+rustup target add aarch64-linux-android
+```
 
-# Write-Enabled Testing Build (opt-level 3, LTO, stripped)
+### Native library
+
+For a read-only build:
+
+```bash
+./tools/build-android-libs.sh
+```
+
+For a write-enabled test build:
+
+```bash
 ./tools/build-android-libs.sh --write
 ```
 
-### 2. Build the Android Application
+### Android app
 
 ```bash
 cd android
 
-# Production Release Build (R8-optimized, requires -PallowWriteInRelease=true if native write is enabled)
-./gradlew assembleRelease -PallowWriteInRelease=true
-# Output: app/build/outputs/apk/release/app-release.apk
-
-# Debug Build (Fast local compilation with debug tracing)
+# Debug APK
 ./gradlew assembleDebug
-# Output: app/build/outputs/apk/debug/app-debug.apk
+
+# Release APK
+./gradlew assembleRelease -PallowWriteInRelease=true
 ```
 
-Full test suite, kernel-oracle grading, and live diagnostic log extraction are in [doc/testing.md](doc/testing.md).
+Debug builds are written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
----
+Release builds are written to `android/app/build/outputs/apk/release/app-release.apk`.
 
-## Security & Safety
-
-- **No Plaintext Logging:** Passphrases, derived keys, and directory contents are never written to disk, Android logcat, or diagnostic buffers.
-- **Immediate Memory Purging:** Cryptographic secrets implement `ZeroizeOnDrop`, clearing backing memory buffers as soon as an operation finishes.
-- **Fail-Closed Default:** If a USB transfer stalls, a device disconnects unexpectedly, or an inconsistent filesystem state is detected, the driver halts immediately to prevent data loss.
-
----
+Testing instructions and hardware notes are in [doc/testing.md](doc/testing.md).
 
 ## Contributing
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR — testing and hardware-in-the-loop expectations are there.
-- Bug reports: include hardware details, kernel version, and ADB diagnostic logs.
-- Security issues go through [SECURITY.md](SECURITY.md), not a public issue.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Bug reports should include the phone model, Android version, drive or enclosure details, and any relevant logs.
 
----
+Report suspected security issues privately through [SECURITY.md](SECURITY.md).
 
 ## License
 
-Created and maintained by **Rehaan Delmotra**.
-
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
-
-Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+Nyx is dual licensed under [MIT](LICENSE-MIT) and [Apache 2.0](LICENSE-APACHE), at your option.

@@ -2,8 +2,8 @@
 
 <h1>Nyx</h1>
 
-<p><strong>Your Linux drives, on Android</strong><br>
-Open Btrfs and ext4 drives directly from your phone.<br>
+<h3><strong>Linux drives, on Android Smartphones</strong></h3><br>
+<p>Open Btrfs and ext4 drives directly from your phone.<br>
 Unlock LUKS2 volumes and browse files without root.</p>
 
 <p><a href="https://github.com/rDelmotra/Nyx/releases/latest">Download the latest release</a> ·

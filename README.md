@@ -126,7 +126,7 @@ No. Nyx requests no internet permission and does not use network services.
 
 ### How fast are transfers?
 
-Speed depends on the phone, cable, drive controller, and USB connection. Recent hardware testing has reached roughly 96 MiB/s for exports and 75–90 MiB/s for imports on a USB-C NVMe setup. Commodity USB flash drives are slower.
+Speed depends on the phone, cable, drive controller, and USB connection. Recent hardware testing has reached roughly 200 MiB/s for exports and 75–90 MiB/s for imports on a USB-C NVMe setup. Commodity USB flash drives maybe slower.
 
 ## Build from source
 
